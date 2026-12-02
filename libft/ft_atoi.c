@@ -1,9 +1,9 @@
 #include "libft.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
 	int		sign;
-	int		result;
+	long		result;
 	char	*ptr;
 
 	sign = 1;

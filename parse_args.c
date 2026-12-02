@@ -1,16 +1,29 @@
-static      validate_input (&data);
+#include "push_swap.h"
+
 static void parse_input (t_data *data, int argc, char **argv)
 {
-    // still on progress
-    int i;
+    int *idx;
     int j;
+    long num;
 
-    i = 2;
+    idx = &data->arg_idx;
+    data->a.buffer = malloc(sizeof(t_item) * (argc - *idx));
+    if(!data->a.buffer)
+        exit_error(data);
     j = 0;
-    while (argv[i])
+    while (argv[*idx])
     {
-        (data->input)[j++] = ft_atoi(argv[i++]);
+        if(!is_num(argv[*idx]))
+        {
+            write(2, "Error\n", 6);
+            exit(1);
+        }
+        num = ft_atoi(argv[*idx++]);
+        if(num > 2147483647L || num < -2147483648L)
+            exit_error(data);
+        data->a.buffer[j++].value = num;
     }
+    data->a.size = j;
 }
 
 static void parse_flags (t_data *data, int argc, char **argv)
@@ -18,7 +31,7 @@ static void parse_flags (t_data *data, int argc, char **argv)
     t_flag flag;
     int    *idx;
 
-    idx = &data->idx;
+    idx = &data->arg_idx;
     while(*idx < argc && is_flag(argv[*idx]))
     {
         flag = validate_flag(argv[*idx]);
@@ -40,8 +53,6 @@ static void parse_flags (t_data *data, int argc, char **argv)
 
 static void init_data (t_data *data)
 {
-    data->input = NULL;
-    data->input_size = 0;
     data->arg_idx = 1;
     data->a.buffer = NULL;
     data->a.head = 0;
@@ -59,7 +70,7 @@ static void init_data (t_data *data)
 
 void parse_args(t_data *data, int argc, char **argv)
 {
-    init_data (&data);
-    parse_flags (&data, argc, argv);
-    validate_input(&data);
+    init_data (data);
+    parse_flags (data, argc, argv);
+    parse_input(data, argc, argv);
 }

@@ -1,9 +1,9 @@
-#ifndef PUSH_SWAP_H;
-# define PUSH_SWAP_H;
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 # include <stdlib.h>
 # include <unistd.h>
-# include "libft.h"
+# include "libft/libft.h"
 
 typedef struct s_item{
     int value;
@@ -27,16 +27,28 @@ typedef enum e_flag{
 }t_flag;
 
 typedef struct s_data {
-    int input[];
-    int intput_size;
     int arg_idx;
     t_stack a;
     t_stack b;
-    t_strategy strategy;
+    t_flag strategy;
+    int strategy_set;
     int benchmark;
     int total_ops;
 }t_data;
 
+void	exit_error(t_data *data);
+int is_flag(char *argv);
+int is_num (char *argv);
+t_flag validate_flag (char *argv);
 void parse_args(t_data *data, int argc, char **argv);
+void sa(t_data *data);
+void sb(t_data *data);
+void ss(t_data *data);
+void ra(t_data *data);
+void rb(t_data *data);
+void rr(t_data *data);
+void rra(t_data *data);
+void rrb(t_data *data);
+void rrr(t_data *data);
 
 #endif
