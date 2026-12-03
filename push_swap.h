@@ -5,6 +5,15 @@
 # include <unistd.h>
 # include "libft/libft.h"
 
+typedef enum e_flag{
+    SIMPLE,
+    MEDIUM,
+    COMPLEX,
+    ADAPTIVE,
+    BENCHMARK,
+    INVALID
+}t_flag;
+
 typedef struct s_item{
     int value;
     int rank;
@@ -17,30 +26,25 @@ typedef struct s_stack{
     int capacity;
 }t_stack;
 
-typedef enum e_flag{
-    SIMPLE,
-    MEDIUM,
-    COMPLEX,
-    ADAPTIVE,
-    BENCHMARK,
-    INVALID
-}t_flag;
-
 typedef struct s_data {
-    int arg_idx;
     t_stack a;
     t_stack b;
     t_flag strategy;
+    int arg_idx;
     int strategy_set;
     int benchmark;
     int total_ops;
+    float disorder;
 }t_data;
 
+void free_split(char **nums);
 void	exit_error(t_data *data);
-int is_flag(char *argv);
-int is_num (char *argv);
-t_flag validate_flag (char *argv);
-void parse_args(t_data *data, int argc, char **argv);
+void init_data (t_data *data);
+void parse_flags (t_data *data, int argc, char **argv);
+void parse_input (t_data *data, int argc, char **argv);
+void    validate_stack (t_data *data);
+void compute_disorder (t_data *data);
+void strategy_selector (t_data *data);
 void sa(t_data *data);
 void sb(t_data *data);
 void ss(t_data *data);

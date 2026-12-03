@@ -69,4 +69,5 @@ void    validate_stack (t_data *data)
     copy_stack(temp, data);
     sort_temp(temp, data->a.size);
     check_and_rank(temp, data);
+    free(temp);
 }

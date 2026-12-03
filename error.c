@@ -24,4 +24,15 @@ void	exit_error(t_data *data)
 	exit(1);
 }
 
+void free_split(char **nums)
+{
+    int i;
+
+    i = 0;
+    if(!nums)
+        return;
+    while(nums[i])
+        free(nums[i++]);
+    free(nums);
+}
 
